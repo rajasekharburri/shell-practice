@@ -1,23 +1,53 @@
 #!/bin/bash
 
+#!/bin/bash
+
+# # means comment - Bash ignores this line
+# = means assigning a value
+
 NUMBER1=100
 NUMBER2=200
-NAME=DEVOPS #here devops is string it can't print
+NAME="DEVOPS"
 
-SUM=$(($NUMBER1+$NUMBER2+$NAME))  #number could not add becuase it is string
- 
+# $ means getting the variable value
+# $(( )) means mathematical calculation
+# + means addition
+
+SUM=$(($NUMBER1 + $NUMBER2))
+
+# echo means print on the screen
+# ${SUM} means get the value of SUM
 
 echo "SUM is: ${SUM}"
+echo "Name is: ${NAME}"
 
+# ( ) means array declaration in this context
+# " " groups each name as a single value
 
 LEADERS=("modi" "putin" "trudo card" "trump")
 
-echo "All leaders: ${LEADERS[@]}" #print all names
+# $ means get the value
+# @ means all array elements separately
 
-echo "All leaders: ${LEADERS[0]}" #print first name
+echo "All leaders: ${LEADERS[@]}"
 
-#echo "All leaders: ${LEADERS[1]} ${LEADERS[2]} ${LEADERS[3]}" 
+# [0] means first element
+echo "First leader: ${LEADERS[0]}"
 
-echo "All leaders: ${LEADERS[2]}" #print second name
+# [1] means second element
+echo "Second leader: ${LEADERS[1]}"
 
-echo "All leaders: ${LEADERS[*]}" #print all names
+# [2] means third element
+echo "Third leader: ${LEADERS[2]}"
+
+# [3] means fourth element
+echo "Fourth leader: ${LEADERS[3]}"
+
+# * means combine all elements into one string
+echo "All leaders: ${LEADERS[*]}"
+
+# # inside ${} means count in this context
+echo "Total leaders: ${#LEADERS[@]}"
+
+# ! means get array indexes in this context
+echo "Array indexes: ${!LEADERS[@]}"
