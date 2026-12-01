@@ -1,44 +1,71 @@
 #!/bin/bash
 
-USERID=$(id -u)
-R="\e[31m"
-G="\e[32m"
-Y="\e[33m"
-N="\e[0m"
+USERID=$(id -u) # id -u gets user ID; $() captures command output
 
-LOGS_FOLDER="/var/log/shell-script"
-SCRIPT_NAME=$( echo $0 | cut -d "." -f1 )
-LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" # /var/log/shell-script/16-logs.log
+R="\e[31m" # Red color - Failure
+G="\e[32m" # Green color - Success
+Y="\e[33m" # Yellow color - Skipping
+N="\e[0m"  # Reset to normal color
 
-mkdir -p $LOGS_FOLDER
-echo "Script started executed at: $(date)" | tee -a $LOG_FILE
+LOGS_FOLDER="/var/log/shell-script" # Log directory path
 
-if [ $USERID -ne 0 ]; then
+SCRIPT_NAME=$( echo $0 | cut -d "." -f1 ) # $0 = script name; | = pipe; -d = delimiter; -f1 = first field
+
+LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" # Combine folder and script name
+
+mkdir -p $LOGS_FOLDER # -p creates directories if required
+
+echo "Script started executed at: $(date)" | tee -a $LOG_FILE # tee -a displays and appends output to log file
+
+# Root user validation
+if [ $USERID -ne 0 ]; then # -ne = not equal to; 0 = root user ID
     echo "ERROR:: Please run this script with root privelege"
-    exit 1 # failure is other than 0
-fi
+    exit 1 # Stop script with failure status
+fi # End of if condition
 
-VALIDATE(){ # functions receive inputs through args just like shell script args
-    if [ $1 -ne 0 ]; then
-        echo -e "Installing $2 ... $R FAILURE $N" | tee -a $LOG_FILE
-        exit 1
-    else
+# Function declaration
+VALIDATE(){ # () declares function; {} contains function commands
+    if [ $1 -ne 0 ]; then # $1 = exit status; $2 = package name
+        echo -e "Installing $2 ... $R FAILURE $N" | tee -a $LOG_FILE # -e enables color codes
+        exit 1 # Stop script if installation fails
+    else # Execute when condition is false
         echo -e "Installing $2 ... $G SUCCESS $N" | tee -a $LOG_FILE
     fi
 }
 
-# $@
+# Package installation using for loop
+for package in $@ # $@ = all arguments; for = repeat commands
+do # Start loop body
 
-for package in $@
-do
-    # check package is already installed or not
-    dnf list installed $package &>>$LOG_FILE
+    dnf list installed $package &>>$LOG_FILE # Check package; &>> appends output and errors
 
-    # if exit status is 0, already installed. -ne 0 need to install it
-    if [ $? -ne 0 ]; then
-        dnf install $package -y &>>$LOG_FILE
-        VALIDATE $? "$package"
+    if [ $? -ne 0 ]; then # $? = previous command exit status; 0 = success
+        dnf install $package -y &>>$LOG_FILE # -y automatically confirms YES
+        VALIDATE $? "$package" # Pass exit status and package name to function
     else
         echo -e "$package already installed ... $Y SKIPPING $N"
     fi
-done
+
+done # End of loop
+
+
+# ==========================================
+# HOW TO EXECUTE
+# ==========================================
+# sudo bash 20-loops.sh mysql nginx python3
+
+# ==========================================
+# EXPECTED OUTPUT - FIRST EXECUTION
+# ==========================================
+# Script started executed at: Tue Dec 1 21:00:00 IST 2026
+# Installing mysql ... SUCCESS
+# Installing nginx ... SUCCESS
+# Installing python3 ... SUCCESS
+
+# ==========================================
+# EXPECTED OUTPUT - SECOND EXECUTION
+# ==========================================
+# Script started executed at: Tue Dec 1 21:05:00 IST 2026
+# mysql already installed ... SKIPPING
+# nginx already installed ... SKIPPING
+# python3 already installed ... SKIPPING
