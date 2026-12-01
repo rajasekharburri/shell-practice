@@ -9,7 +9,7 @@ N="\e[0m"  # Reset to normal color
 
 LOGS_FOLDER="/var/log/shell-script" # Log directory path
 
-SCRIPT_NAME=$( echo $0 | cut -d "." -f1 ) # $0 = script name; | = pipe; -d = delimiter; -f1 = first field
+SCRIPT_NAME=$( echo $0 | cut -d "." -f1 ) # $0 = script name; | = pipe; -d = delimiter; -f1 = first field; "." means use dot as the separator
 
 LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" # Combine folder and script name
 
