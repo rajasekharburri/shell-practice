@@ -51,3 +51,16 @@ echo "Total leaders: ${#LEADERS[@]}"
 
 # ! means get array indexes in this context
 echo "Array indexes: ${!LEADERS[@]}"
+
+
+
+SUM is: 300
+Name is: DEVOPS
+All leaders: modi putin trudo card trump
+First leader: modi
+Second leader: putin
+Third leader: trudo card
+Fourth leader: trump
+All leaders: modi putin trudo card trump
+Total leaders: 4
+Array indexes: 0 1 2 3
